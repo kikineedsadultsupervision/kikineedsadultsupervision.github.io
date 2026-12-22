@@ -282,15 +282,15 @@ const contact_email = ''; // put an email here and sticky notes get an email but
 const wl = (id, label) => `<button class="wl" data-open="${id}">${label || id}</button>`;
 const projects = [
   { id: 'malware_sim', lang: 'python', repo: gh + 'malware-simulation-framework', skills: ['python', 'random forest', 'cic-malmem-2022'],
-    desc: 'a reproducible, cross platform framework for simulating malware-like behaviour on windows and linux, with ml detection tested under domain shift.', next: '[what to add or remove]', why: '[why you made it]' },
+    desc: 'a reproducible, cross platform framework for simulating malware-like behaviour on windows and linux, with ml detection tested under domain shift.', next: '', why: '' },
   { id: 'collective_brain', lang: 'python', repo: gh + 'collective-brain', skills: ['llamaindex', 'chromadb', 'ollama', 'gradio'],
-    desc: 'a fully local rag system built so my cohort can study. this is a rag.', next: '[what to add or remove]', why: '[why you made it]' },
+    desc: 'a fully local rag system built so my cohort can study. this is a rag.', next: '', why: '' },
   { id: 'screenshame', lang: 'kotlin', repo: gh + 'ScreenShame', skills: ['kotlin', 'android'],
-    desc: 'an android app that enforces your own screen time limits, then insults you when you break them.', next: '[what to add or remove]', why: '[why you made it]' },
+    desc: 'an android app that enforces your own screen time limits, then insults you when you break them.', next: '', why: '' },
   { id: 'minor_inconveniences', lang: 'javascript', repo: gh + 'getting-rid-of-minor-inconveniences', skills: ['javascript'],
-    desc: 'speaks for itself.', next: '[what to add or remove]', why: '[why you made it]' },
+    desc: 'speaks for itself.', next: '', why: '' },
   { id: 'bobatea', lang: 'python', repo: null, skills: ['python', 'textual'],
-    desc: 'a custom in-terminal ide built with textual, for my own coursework.', next: '[what to add or remove]', why: '[why you made it]' },
+    desc: 'a custom in-terminal ide built with textual, for my own coursework.', next: '', why: '' },
 ];
 const up = `<p>up: ${wl('index', 'kiki index')}</p>`;
 const defs = {
@@ -299,14 +299,14 @@ const defs = {
     <p><b class="r">eli5:</b> i study <b class="r">cybersecurity and it forensics</b> in limerick and i get unreasonably emotional about a well formatted <b class="g">spreadsheet</b>.</p>
     <h3>things i built</h3><ul><li>a ${wl('collective_brain', 'rag')} so my class can study</li><li>an ${wl('screenshame', 'app that insults me')} for scrolling</li><li>an ${wl('bobatea', 'ide')} for my own coursework</li></ul>
     <h3>currently into</h3><ul><li><b class="r">note taking systems</b>: ${wl('notes')}</li><li><b class="g">spreadsheets</b>: ${wl('sheets')}</li><li>pringles</li></ul>
-    <p class="dim">[your story goes here]</p>` },
+    <p class="dim">[sob story goes here]</p>` },
   sheets: { title: 'sheets', folder: '02 sheets', props: { tags: ['sheets', 'systems'] }, html: `${up}
     <p><b class="r">eli5:</b> a spreadsheet is a box that does maths for you and never judges you.</p>
     <div class="fx">fx =XLOOKUP("kiki", people, vibes)</div>
     <table><tr><th></th><th>thing</th><th>status</th><th>vibe</th></tr><tr><td class="dim">1</td><td>[sheet]</td><td>[...]</td><td>[...]</td></tr><tr><td class="dim">2</td><td>[sheet]</td><td>[...]</td><td>[...]</td></tr></table>
-    <p class="dim">[what you track and why a sheet beats everything else]</p>` },
+    <p class="dim">[what i track and why a sheet beats everything else]</p>` },
   notes: { title: 'notes', folder: '03 notes', props: { tags: ['systems', 'computers', 'pringles'], aliases: ['the vault'] }, html: `${up}
-    <p><b class="r">eli5:</b> [how you take notes]</p><p class="dim">[your system, your tools, why it works]</p>
+    <p><b class="r">eli5:</b> [how you take notes]</p><p class="dim">[system, tools, why it works]</p>
     <h3>links</h3><ul><li>${wl('sheets')}</li><li>${wl('malware_sim')}</li><li>${wl('cookies', 'cookies.exe')}</li></ul>` },
   secret: { title: 'you found it', folder: '05 secret', props: { tags: ['secret'] }, html: '<p>12 cookies. you have a problem and i respect it.</p><p class="dim">[your contact details go here]</p>' },
   cookies: { title: 'cookies.exe', folder: '04 cookies', props: { tags: ['game', 'cookies'], aliases: ['the maze'] },
