@@ -1,0 +1,13 @@
+# pokes the database every 3 days so supabase free tier doesn't put the jar to sleep
+name: keep_alive
+on:
+  schedule:
+    - cron: "17 6 */3 * *"
+  workflow_dispatch:
+jobs:
+  poke:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -sf "${{ secrets.supabase_url }}/rest/v1/cookies?select=id&limit=1" \
+            -H "apikey: ${{ secrets.supabase_key }}" > /dev/null && echo poked
