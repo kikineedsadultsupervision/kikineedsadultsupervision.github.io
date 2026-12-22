@@ -8,6 +8,12 @@ jobs:
   poke:
     runs-on: ubuntu-latest
     steps:
-      - run: |
-          curl -sf "${{ secrets.supabase_url }}/rest/v1/cookies?select=id&limit=1" \
-            -H "apikey: ${{ secrets.supabase_key }}" > /dev/null && echo poked
+      - env:
+          url: ${{ secrets.supabase_url }}
+          key: ${{ secrets.supabase_key }}
+        run: |
+          [ -n "$url" ] || { echo "missing secret: supabase_url"; exit 1; }
+          [ -n "$key" ] || { echo "missing secret: supabase_key"; exit 1; }
+          code=$(curl -s -o /dev/null -w "%{http_code}" "${url%/}/rest/v1/cookies?select=id&limit=1" -H "apikey: $key")
+          echo "status $code"
+          [ "$code" = "200" ] && echo poked
