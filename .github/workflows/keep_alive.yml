@@ -14,6 +14,6 @@ jobs:
         run: |
           [ -n "$url" ] || { echo "missing secret: supabase_url"; exit 1; }
           [ -n "$key" ] || { echo "missing secret: supabase_key"; exit 1; }
-          code=$(curl -s -o /dev/null -w "%{http_code}" "${url%/}/rest/v1/cookies?select=id&limit=1" -H "apikey: $key")
-          echo "status $code"
+          code=$(curl -s -o reply.txt -w "%{http_code}" "${url%/}/rest/v1/cookies?select=id&limit=1" -H "apikey: $key")
+          echo "status $code"; cat reply.txt; echo
           [ "$code" = "200" ] && echo poked
